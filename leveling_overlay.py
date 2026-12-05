@@ -15,7 +15,7 @@ import re
 import sys
 
 APP_NAME = "PoE2 Leveling Guide TH"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 
 # ---------------------------------------------------------------------------
 # ที่อยู่ไฟล์
@@ -91,14 +91,57 @@ RE_GENERATING = re.compile(r'Generating level (\d+) area "([^"]+)"')
 RE_LEVEL_UP = re.compile(r": (\S+) \(([^)]+)\) is now level (\d+)")
 
 
+# ข้อความรับรางวัลถาวรในเกม เช่น
+#   ": Somchai has received +10% to [Resistances|Cold Resistance]."
+#   ": You have received 2 Weapon Set Passive Skill Points."
+# เกมภาษาไทย: ยังไม่เคยเห็นข้อความจริง เดาว่ามีคำว่า "ได้รับ" (+ ป้าย [Resistances|...] ที่เป็นอังกฤษเสมอ)
+RE_REWARD = re.compile(r"\] : (.*(?:has received|have received|ได้รับ).*)$")
+RE_MARKUP_KEY = re.compile(r"\[([A-Za-z ]+)\|")
+
+
+def reward_category(text):
+    """จัดกลุ่มรางวัล: sp / spirit / res / life / mana / other"""
+    keys = " ".join(RE_MARKUP_KEY.findall(text)).lower()
+    low = text.lower()
+    if "passive skill point" in low or "แต้ม" in text or "พาสซีฟ" in text:
+        return "sp"
+    if "spirit" in keys or "spirit" in low:
+        return "spirit"
+    if "resist" in keys or "resist" in low or "ต้านทาน" in text:
+        return "res"
+    if "life" in keys or "maximum life" in low or "ชีวิต" in text:
+        return "life"
+    if "mana" in keys or "maximum mana" in low or "มานา" in text:
+        return "mana"
+    return "other"
+
+
+def step_category(text):
+    """จัดกลุ่มรางวัลของขั้นในไกด์ (ให้ตรงกับ reward_category)"""
+    if "Skill Points" in text:
+        return "sp"
+    if "Spirit +" in text:
+        return "spirit"
+    if re.search(r"ต้าน\S* \+\d+%|ต้านธาตุ", text):
+        return "res"
+    if "Life +" in text:
+        return "life"
+    if "Mana +" in text:
+        return "mana"
+    return "other"
+
+
 def parse_line(line):
-    """คืนค่า ('area', area_id_ตัวเล็ก, area_level) / ('level', ชื่อ, เลเวล) / None"""
+    """คืนค่า ('area', area_id, level) / ('level', ชื่อ, เลเวล) / ('reward', กลุ่ม, ข้อความ) / None"""
     m = RE_GENERATING.search(line)
     if m:
         return ("area", m.group(2).lower(), int(m.group(1)))
     m = RE_LEVEL_UP.search(line)
     if m:
         return ("level", m.group(1), int(m.group(3)))
+    m = RE_REWARD.search(line)
+    if m:
+        return ("reward", reward_category(m.group(1)), m.group(1).strip())
     return None
 
 
@@ -265,8 +308,40 @@ def reward_totals(route, done):
 DIR_ANGLE = {"N": 90, "NNE": 67.5, "NE": 45, "ENE": 22.5, "E": 0, "ESE": -22.5, "SE": -45, "SSE": -67.5,
              "S": -90, "SSW": -112.5, "SW": -135, "WSW": -157.5, "W": 180, "WNW": 157.5, "NW": 135,
              "NNW": 112.5}
-DIR_TH = {"N": "เหนือ", "NE": "ตะวันออกเฉียงเหนือ", "E": "ตะวันออก", "SE": "ตะวันออกเฉียงใต้", "S": "ใต้",
-          "SW": "ตะวันตกเฉียงใต้", "W": "ตะวันตก", "NW": "ตะวันตกเฉียงเหนือ", "WNW": "ตะวันตกค่อนเหนือ"}
+DIR_TH = {"N": "เหนือ ↑", "NE": "ตะวันออกเฉียงเหนือ ↗", "E": "ตะวันออก →", "SE": "ตะวันออกเฉียงใต้ ↘",
+          "S": "ใต้ ↓", "SW": "ตะวันตกเฉียงใต้ ↙", "W": "ตะวันตก ←", "NW": "ตะวันตกเฉียงเหนือ ↖",
+          "WNW": "ตะวันตกค่อนเหนือ ↖"}
+
+
+def auto_main_steps(route, start, stop):
+    """ขั้นเควสหลักของช่วงที่เดินผ่านมาแล้ว (ใช้ติ๊กอัตโนมัติเมื่อไปโซนถัดไป)"""
+    out = []
+    for i in range(max(0, start), min(stop, len(route))):
+        for k, (kind, _t) in enumerate(route[i]["steps"]):
+            if kind == "m":
+                out.append(step_key(route, i, k))
+    return out
+
+
+def match_reward(route, index, area_id, category, done, back=14, ahead=2):
+    """หาขั้น 'รางวัลถาวร' ที่น่าจะตรงกับรางวัลที่เพิ่งได้ (ยังไม่ติ๊ก กลุ่มเดียวกัน)
+    เลือกโซนที่อยู่ตอนนี้ก่อน ถ้าไม่มีเลือกอันที่ใกล้ที่สุดย้อนหลัง (เช่น ส่งพิณให้ Una ในเมือง)"""
+    cands = []
+    act = route[index]["act"]
+    for i in range(max(0, index - back), min(len(route), index + ahead + 1)):
+        if route[i]["act"] != act and i != index:
+            continue
+        for k, (kind, text) in enumerate(route[i]["steps"]):
+            if kind != "p" or step_category(text) != category:
+                continue
+            key = step_key(route, i, k)
+            if key in done:
+                continue
+            here = area_id in route[i]["zone"]
+            cands.append((0 if here else 1, abs(i - index) if i <= index else 100 + i, key))
+    if not cands:
+        return None
+    return sorted(cands)[0][2]
 
 
 def section_keys(route):
@@ -310,14 +385,32 @@ def load_guide(path=None):
 GUIDE_URL = "https://raw.githubusercontent.com/halnw04/poe2-leveling-guide-th/main/guide_th.json"
 
 
-def fetch_newer_guide(current_revision, url=GUIDE_URL, timeout=8):
-    """คืนไกด์ใหม่ถ้าบน GitHub มี revision สูงกว่า ไม่งั้นคืน None (เน็ตหลุดก็คืน None)"""
+NEWS_URL = GUIDE_URL.replace("guide_th.json", "news_th.json")
+
+
+def load_news():
+    """ข่าว/สรุปแพตช์: ใช้ไฟล์ที่ revision ใหม่สุด (ข้างโปรแกรม หรือที่ติดมากับ .exe)"""
+    best = {"revision": 0, "items": []}
+    for cand in (os.path.join(app_dir(), "news_th.json"),
+                 os.path.join(getattr(sys, "_MEIPASS", app_dir()), "news_th.json")):
+        try:
+            with open(cand, encoding="utf-8") as f:
+                n = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if int(n.get("revision", 0)) > int(best.get("revision", 0)):
+            best = n
+    return best
+
+
+def fetch_newer_guide(current_revision, url=GUIDE_URL, timeout=8, key="route"):
+    """คืนไฟล์ใหม่ถ้าบน GitHub มี revision สูงกว่า ไม่งั้นคืน None (เน็ตหลุดก็คืน None)"""
     import urllib.request
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "poe2-leveling-guide-th"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8"))
-        if int(data.get("revision", 0)) > int(current_revision) and data.get("route"):
+        if int(data.get("revision", 0)) > int(current_revision) and data.get(key):
             return data
     except Exception:
         pass
@@ -349,6 +442,8 @@ DEFAULT_CONFIG = {
     "show_optional": True,
     "show_tips": True,
     "auto_update": True,
+    "auto_tick": True,
+    "user_dirs": {},
     "profile": "ตัวหลัก",
     "profiles": {},
 }
@@ -415,6 +510,8 @@ class OverlayApp:
         self.tailer = None
         self.status = ""
         self.rewards_win = None
+        self.news_win = None
+        self.news = load_news()
 
         self.root = tk.Tk()
         self.root.title(APP_NAME)
@@ -454,10 +551,10 @@ class OverlayApp:
         self.head = tk.Frame(self.root, bg=COL["head"])
         self.head.pack(fill="x")
         self.title_lbl = tk.Label(self.head, text="", bg=COL["head"], fg=COL["gold"], anchor="w",
-                                  font=self.font(0, True), justify="left", wraplength=w - 150)
+                                  font=self.font(0, True), justify="left", wraplength=w - 190)
         self.title_lbl.pack(side="left", padx=(8, 4), pady=4, fill="x", expand=True)
         for text, cmd in (("✕", self.quit), ("—", self.toggle_collapse), ("⚙", self.open_settings),
-                          ("★", self.open_rewards), ("▶", lambda: self.step(1)), ("◀", lambda: self.step(-1))):
+                          ("★", self.open_rewards), ("📰", self.open_news), ("▶", lambda: self.step(1)), ("◀", lambda: self.step(-1))):
             self._btn(self.head, text, cmd).pack(side="right", padx=1, pady=4)
         for widget in (self.head, self.title_lbl):
             widget.bind("<ButtonPress-1>", self._drag_start)
@@ -478,6 +575,9 @@ class OverlayApp:
         self.steps_frame.pack(fill="x", padx=6)
         self.next_lbl = tk.Label(self.body, text="", bg=COL["bg"], fg=COL["tip"], anchor="w",
                                  font=self.font(-1, True), justify="left", wraplength=w - 16)
+        tk.Label(self.body, text="คลิกซ้าย = ติ๊ก · คลิกขวา = ตั้งทิศเข็มทิศเอง 🧭 · ติ๊กอัตโนมัติเมื่อผ่านโซน/ได้รางวัล",
+                 bg=COL["bg"], fg="#5b606b", font=self.font(-3), anchor="w", justify="left",
+                 wraplength=w - 16).pack(fill="x", padx=8, pady=(2, 0))
         self.next_lbl.pack(fill="x", padx=8, pady=(6, 0))
         self.totals_lbl = tk.Label(self.body, text="", bg=COL["head"], fg=COL["gold"], anchor="w",
                                    font=self.font(-2, True), padx=6, pady=2)
@@ -510,7 +610,13 @@ class OverlayApp:
             here = self.area_names.get(self.tracker.current_area, self.tracker.current_area)
             sub += "\nตอนนี้แวะอยู่: %s (ไกด์ยังไม่เลื่อน)" % here
         self.sub_lbl.configure(text=sub)
-        self.draw_compass(sec.get("dirs"))
+        dirs = list(sec.get("dirs") or [])
+        udirs = self.cfg.setdefault("user_dirs", {})
+        for k, (kind, text) in enumerate(sec["steps"]):
+            d = udirs.get(step_key(self.route, self.tracker.index, k))
+            if d:
+                dirs.append([d, text[:38] + ("…" if len(text) > 38 else "")])
+        self.draw_compass(dirs)
 
         for child in self.steps_frame.winfo_children():
             child.destroy()
@@ -542,6 +648,11 @@ class OverlayApp:
             lbl = tk.Label(row, text=label, bg=COL["bg"], fg=color, font=f, anchor="w",
                            justify="left", wraplength=wrap)
             lbl.pack(side="left", fill="x", expand=True)
+            if key in self.cfg.get("user_dirs", {}):
+                lbl.configure(text=label + "  🧭")
+            for w in (row, mark, lbl):
+                # คลิกขวา = ตั้งทิศเข็มทิศของเป้าหมายนี้เอง
+                w.bind("<Button-3>", lambda e, key=key: self.pick_dir(e, key))
             if kind != "t":
                 for w in (row, mark, lbl):
                     w.configure(cursor="hand2")
@@ -577,7 +688,59 @@ class OverlayApp:
             new = fetch_newer_guide(self.guide.get("revision", 0))
             if new:
                 self.root.after(0, lambda: self.apply_guide(new))
+            news = fetch_newer_guide(self.news.get("revision", 0), url=NEWS_URL, key="items")
+            if news:
+                self.root.after(0, lambda: self.apply_news(news))
         threading.Thread(target=work, daemon=True).start()
+
+    def apply_news(self, news):
+        try:
+            with open(os.path.join(app_dir(), "news_th.json"), "w", encoding="utf-8") as f:
+                json.dump(news, f, ensure_ascii=False, indent=1)
+        except OSError:
+            pass
+        self.news = news
+        self.status = "📰 มีข่าว/สรุปแพตช์ใหม่ กดปุ่ม 📰 เพื่ออ่าน"
+        self.render()
+
+    def open_news(self):
+        tk = self.tk
+        if self.news_win is not None:
+            self.news_win.destroy()
+            self.news_win = None
+            return
+        win = tk.Toplevel(self.root)
+        win.title("สรุปแพตช์ / ข่าว PoE2")
+        win.attributes("-topmost", True)
+        win.configure(bg=COL["bg"])
+        win.geometry("+%d+%d" % (self.root.winfo_x() + int(self.cfg["width"]) + 8, self.root.winfo_y()))
+        win.protocol("WM_DELETE_WINDOW", self.open_news)
+        self.news_win = win
+        canvas = tk.Canvas(win, bg=COL["bg"], highlightthickness=0, width=460, height=560)
+        sb = tk.Scrollbar(win, command=canvas.yview)
+        canvas.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
+        inner = tk.Frame(canvas, bg=COL["bg"])
+        canvas.create_window((0, 0), window=inner, anchor="nw")
+        inner.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+        tag_col = {"ยืนยันแล้ว": COL["ok"], "ยังไม่ยืนยัน": COL["warn"]}
+        tk.Label(inner, text="📰 สรุปแพตช์และข่าว (อัปเดต %s)" % self.news.get("updated", "?"), bg=COL["bg"],
+                 fg=COL["gold"], font=self.font(1, True), anchor="w").pack(fill="x", padx=8, pady=(8, 2))
+        for item in self.news.get("items", []):
+            head = tk.Frame(inner, bg=COL["head"])
+            head.pack(fill="x", padx=6, pady=(10, 2))
+            tk.Label(head, text=item.get("title", ""), bg=COL["head"], fg=COL["fg"], font=self.font(0, True),
+                     anchor="w", justify="left", wraplength=360).pack(side="left", padx=6, pady=3)
+            if item.get("tag"):
+                tk.Label(head, text=item["tag"], bg=COL["head"], fg=tag_col.get(item["tag"], COL["tip"]),
+                         font=self.font(-2, True)).pack(side="right", padx=6)
+            for pt in item.get("points", []):
+                tk.Label(inner, text="• " + pt, bg=COL["bg"], fg=COL["fg"], font=self.font(-1), anchor="w",
+                         justify="left", wraplength=430).pack(fill="x", padx=14, pady=1)
+            if item.get("source"):
+                tk.Label(inner, text="ที่มา: " + item["source"], bg=COL["bg"], fg=COL["dim"], font=self.font(-3),
+                         anchor="w", justify="left", wraplength=430).pack(fill="x", padx=14)
 
     def apply_guide(self, new):
         pos = section_keys(self.route)[self.tracker.index]
@@ -595,6 +758,36 @@ class OverlayApp:
         if self.rewards_win is not None:
             self.fill_rewards()
 
+    def pick_dir(self, event, key):
+        """หน้าต่างเล็กให้เลือกทิศของเป้าหมาย (จำไว้ในเครื่อง ใช้ได้ทุกตัวละคร)"""
+        tk = self.tk
+        win = tk.Toplevel(self.root)
+        win.overrideredirect(True)
+        win.attributes("-topmost", True)
+        win.configure(bg=COL["head"], padx=4, pady=4)
+        win.geometry("+%d+%d" % (event.x_root - 60, event.y_root - 20))
+        tk.Label(win, text="ตั้งทิศเป้าหมายนี้ (ดูจากแผนที่ Tab)", bg=COL["head"], fg=COL["gold"],
+                 font=self.font(-2, True)).grid(row=0, column=0, columnspan=3, pady=(0, 4))
+
+        def choose(d):
+            dirs = self.cfg.setdefault("user_dirs", {})
+            if d:
+                dirs[key] = d
+            else:
+                dirs.pop(key, None)
+            win.destroy()
+            self.save()
+            self.render()
+        grid = (("NW", "↖"), ("N", "↑"), ("NE", "↗"), ("W", "←"), (None, "✕"), ("E", "→"),
+                ("SW", "↙"), ("S", "↓"), ("SE", "↘"))
+        for n, (d, arrow) in enumerate(grid):
+            b = self._btn(win, arrow, lambda d=d: choose(d))
+            b.configure(width=3, font=self.font(2, True))
+            b.grid(row=1 + n // 3, column=n % 3, padx=1, pady=1)
+        self._btn(win, "ยกเลิก", win.destroy).grid(row=4, column=0, columnspan=3, pady=(4, 0), sticky="ew")
+        win.bind("<FocusOut>", lambda e: win.destroy())
+        win.focus_force()
+
     def draw_compass(self, dirs):
         import math
         c = self.compass
@@ -608,10 +801,10 @@ class OverlayApp:
         c.create_oval(cx - r, cy - r, cx + r, cy + r, outline="#3a4050", width=2)
         for t, x, y in (("N", cx, cy - r - 1), ("S", cx, cy + r + 1), ("E", cx + r + 2, cy), ("W", cx - r - 2, cy)):
             c.create_text(x, y, text=t, fill=COL["dim"], font=(self.family, 7, "bold"))
-        palette = [COL["gold"], COL["tip"], COL["ok"]]
+        palette = [COL["gold"], COL["tip"], COL["ok"], "#e39bff", COL["warn"]]
         lines = []
-        for n, (d, label) in enumerate(dirs[:3]):
-            color = palette[n % 3]
+        for n, (d, label) in enumerate(dirs[:5]):
+            color = palette[n % 5]
             ang = math.radians(DIR_ANGLE.get(d, 90))
             ex, ey = cx + (r - 6) * math.cos(ang), cy - (r - 6) * math.sin(ang)
             c.create_line(cx, cy, ex, ey, fill=color, width=3, dash=(4, 3), arrow="last", arrowshape=(9, 10, 4))
@@ -683,7 +876,23 @@ class OverlayApp:
                 for ev in self.tailer.poll():
                     if ev[0] == "area":
                         self.area_level = ev[2]
+                        old = self.tracker.index
                         self.tracker.enter(ev[1])
+                        new = self.tracker.index
+                        # เดินหน้าตามปกติ: ติ๊กเควสหลักของช่วงก่อนหน้าให้อัตโนมัติ
+                        if self.cfg.get("auto_tick", True) and 0 < new - old <= RouteTracker.WINDOW + 1:
+                            for key in auto_main_steps(self.route, old, new):
+                                self.done.add(key)
+                        changed = True
+                    elif ev[0] == "reward":
+                        if self.cfg.get("auto_tick", True):
+                            key = match_reward(self.route, self.tracker.index,
+                                               self.tracker.current_area or "", ev[1], self.done)
+                            if key:
+                                self.done.add(key)
+                                self.status = "✔ ได้รางวัลถาวรแล้ว ติ๊กให้อัตโนมัติ: " + ev[2][:60]
+                                if self.rewards_win is not None:
+                                    self.fill_rewards()
                         changed = True
                     elif ev[0] == "level":
                         self.player_level = ev[2]

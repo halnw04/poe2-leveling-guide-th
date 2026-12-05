@@ -5,7 +5,8 @@ import tempfile
 import unittest
 
 from leveling_overlay import (LogTailer, RouteTracker, fetch_newer_guide, load_guide, parse_line,
-                              reward_totals, section_keys)
+                              reward_totals, section_keys, match_reward, auto_main_steps,
+                              step_key)
 
 GUIDE = load_guide(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guide_th.json"))
 ROUTE = GUIDE["route"]
@@ -22,6 +23,13 @@ class ParseTest(unittest.TestCase):
     def test_level(self):
         line = "2026/12/05 20:00:00 1 abc [INFO Client 1] : Somchai (Warrior) is now level 12"
         self.assertEqual(parse_line(line), ("level", "Somchai", 12))
+
+    def test_reward_lines(self):
+        ev = parse_line("2026/12/05 20:00:00 1 abc [INFO Client 1] : Som has received +40 to [Spirit|Spirit].")
+        self.assertEqual(ev[:2], ("reward", "spirit"))
+        ev = parse_line("2026/12/05 20:00:00 1 abc [INFO Client 1] : You have received 2 Weapon Set Passive Skill Points.")
+        self.assertEqual(ev[:2], ("reward", "sp"))
+        self.assertIsNone(parse_line("2026/12/05 20:00:00 1 abc [INFO Client 1] Renly: has received nothing"))
 
     def test_scene_ignored(self):
         self.assertIsNone(parse_line("[INFO Client 1] [SCENE] Set Source [The Grelwood]"))
@@ -117,6 +125,33 @@ class UpdateTest(unittest.TestCase):
             self.assertIsNotNone(fetch_newer_guide(4, url=url))
             self.assertIsNone(fetch_newer_guide(5, url=url))
             self.assertIsNone(fetch_newer_guide(1, url=url + "missing"))
+
+
+class AutoTickTest(unittest.TestCase):
+    def idx(self, zone, n=1):
+        return section_keys(ROUTE).index("%s#%d" % (zone, n))
+
+    def test_beira_res(self):
+        i = self.idx("g1_2")
+        key = match_reward(ROUTE, i, "g1_2", "res", set())
+        self.assertIn("Beira", ROUTE[i]["steps"][int(key.split(":")[1])][1])
+
+    def test_lute_in_town(self):
+        """ได้แต้มสกิลตอนส่งพิณในเมือง ต้องติ๊กขั้นพิณ ไม่ใช่ขั้นอื่น"""
+        done = set()
+        crow = match_reward(ROUTE, self.idx("g1_11"), "g1_11", "sp", done)
+        self.assertTrue(crow.startswith("g1_11#1"))
+        done.add(crow)
+        lute = match_reward(ROUTE, self.idx("g1_town", 5), "g1_town", "sp", done)
+        self.assertTrue(lute.startswith("g1_13_1#1"), lute)
+
+    def test_no_cross_act(self):
+        self.assertIsNone(match_reward(ROUTE, self.idx("g2_1"), "g2_1", "spirit", set()))
+
+    def test_auto_main(self):
+        keys = auto_main_steps(ROUTE, 0, 2)
+        self.assertIn(step_key(ROUTE, 0, 0), keys)
+        self.assertTrue(all(k.startswith(("g1_1#", "g1_town#")) for k in keys))
 
 
 class DataTest(unittest.TestCase):
