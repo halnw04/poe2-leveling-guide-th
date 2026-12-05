@@ -31,6 +31,19 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(ev[:2], ("reward", "sp"))
         self.assertIsNone(parse_line("2026/12/05 20:00:00 1 abc [INFO Client 1] Renly: has received nothing"))
 
+    def test_thai_client_real_lines(self):
+        """บรรทัดจริงจาก Client.txt เกมภาษาไทย"""
+        pre = "2026/07/15 21:39:22 96899125 3ef231e0 [INFO Client 27548] : "
+        self.assertEqual(parse_line(pre + "ฮาโดนแฮค (Gemling Legionnaire) ขึ้นเลเวล 89 แล้ว\r"),
+                         ("level", "ฮาโดนแฮค", 89))
+        # ไม่ใช่รางวัลแคมเปญ: ห้ามติ๊กอะไร
+        self.assertIsNone(parse_line(pre + "คุณได้รับแต้มพาสซีฟแอตลาสวิหาร 6 แต้ม"))
+        self.assertIsNone(parse_line(pre + "ไอเทม 2 ชิ้นได้รับการตรวจสอบ"))
+        self.assertIsNone(parse_line(pre + "ฮาโดนแฮค ถูกสังหาร"))
+        self.assertIsNone(parse_line(pre + "Blueye_B เข้าสู่ด่าน"))
+        # รูปแบบที่คาดว่าแคมเปญจะใช้ (ตามแบบข้อความแอตลาส)
+        self.assertEqual(parse_line(pre + "คุณได้รับแต้มพาสซีฟ 2 แต้ม")[:2], ("reward", "sp"))
+
     def test_scene_ignored(self):
         self.assertIsNone(parse_line("[INFO Client 1] [SCENE] Set Source [The Grelwood]"))
 

@@ -15,7 +15,7 @@ import re
 import sys
 
 APP_NAME = "PoE2 Leveling Guide TH"
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.2.1"
 
 # ---------------------------------------------------------------------------
 # ที่อยู่ไฟล์
@@ -88,16 +88,18 @@ def find_client_log():
 #   2026/12/05 20:00:01 123 abc [INFO Client 1] [SCENE] Set Source [The Grelwood]
 # ใช้รหัสโซน (G1_4) เป็นหลัก เพราะไม่ขึ้นกับภาษาเกม (เล่นภาษาไทยก็ใช้ได้)
 RE_GENERATING = re.compile(r'Generating level (\d+) area "([^"]+)"')
-RE_LEVEL_UP = re.compile(r": (\S+) \(([^)]+)\) is now level (\d+)")
-# เกมภาษาอื่น (รวมไทย): "ชื่อ (คลาส) ...ตัวเลข" ในข้อความระบบ ใช้จับชื่อตัวละครอัตโนมัติ
-RE_LEVEL_ANY = re.compile(r"\] : ([^\s:()]+) ?\(([^)]+)\)\D*?(\d{1,3})\D*$")
+# อังกฤษ: ": Somchai (Warrior) is now level 12"
+# ไทย (ยืนยันจาก Client.txt จริง): ": ชื่อ (Gemling Legionnaire) ขึ้นเลเวล 92 แล้ว"
+RE_LEVEL_UP = re.compile(r"\] : ([^\s:()]+) \(([^)]+)\) (?:is now level|ขึ้นเลเวล) (\d+)")
 
 
 # ข้อความรับรางวัลถาวรในเกม เช่น
 #   ": Somchai has received +10% to [Resistances|Cold Resistance]."
 #   ": You have received 2 Weapon Set Passive Skill Points."
-# เกมภาษาไทย: ยังไม่เคยเห็นข้อความจริง เดาว่ามีคำว่า "ได้รับ" (+ ป้าย [Resistances|...] ที่เป็นอังกฤษเสมอ)
-RE_REWARD = re.compile(r"\] : (.*(?:has received|have received|ได้รับ).*)$")
+# เกมภาษาไทย (จาก Client.txt จริง): ": คุณได้รับแต้มพาสซีฟแอตลาสวิหาร 6 แต้ม" (ของแผนที่ ไม่ใช่แคมเปญ)
+# จึงจับเฉพาะ "คุณได้รับ ..." / "ชื่อ ได้รับ ..." และตัดข้อความที่ไม่ใช่รางวัลแคมเปญออก
+RE_REWARD = re.compile(r"\] : ((?:You have received|\S+ has received|คุณได้รับ|\S+ ได้รับ(?!การ)).*)$")
+REWARD_IGNORE = ("แอตลาส", "Atlas", "ได้รับการตรวจสอบ", "identified")
 RE_MARKUP_KEY = re.compile(r"\[([A-Za-z ]+)\|")
 
 
@@ -141,11 +143,8 @@ def parse_line(line):
     m = RE_LEVEL_UP.search(line)
     if m:
         return ("level", m.group(1), int(m.group(3)))
-    m = RE_LEVEL_ANY.search(line)
-    if m and "received" not in line and "ได้รับ" not in line and 1 <= int(m.group(3)) <= 100:
-        return ("level", m.group(1), int(m.group(3)))
-    m = RE_REWARD.search(line)
-    if m:
+    m = RE_REWARD.search(line.rstrip("\r"))
+    if m and not any(w in m.group(1) for w in REWARD_IGNORE):
         return ("reward", reward_category(m.group(1)), m.group(1).strip())
     return None
 
