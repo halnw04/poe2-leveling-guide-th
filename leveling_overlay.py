@@ -15,7 +15,7 @@ import re
 import sys
 
 APP_NAME = "PoE2 Leveling Guide TH"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.2.0"
 
 # ---------------------------------------------------------------------------
 # ที่อยู่ไฟล์
@@ -89,6 +89,8 @@ def find_client_log():
 # ใช้รหัสโซน (G1_4) เป็นหลัก เพราะไม่ขึ้นกับภาษาเกม (เล่นภาษาไทยก็ใช้ได้)
 RE_GENERATING = re.compile(r'Generating level (\d+) area "([^"]+)"')
 RE_LEVEL_UP = re.compile(r": (\S+) \(([^)]+)\) is now level (\d+)")
+# เกมภาษาอื่น (รวมไทย): "ชื่อ (คลาส) ...ตัวเลข" ในข้อความระบบ ใช้จับชื่อตัวละครอัตโนมัติ
+RE_LEVEL_ANY = re.compile(r"\] : ([^\s:()]+) ?\(([^)]+)\)\D*?(\d{1,3})\D*$")
 
 
 # ข้อความรับรางวัลถาวรในเกม เช่น
@@ -138,6 +140,9 @@ def parse_line(line):
         return ("area", m.group(2).lower(), int(m.group(1)))
     m = RE_LEVEL_UP.search(line)
     if m:
+        return ("level", m.group(1), int(m.group(3)))
+    m = RE_LEVEL_ANY.search(line)
+    if m and "received" not in line and "ได้รับ" not in line and 1 <= int(m.group(3)) <= 100:
         return ("level", m.group(1), int(m.group(3)))
     m = RE_REWARD.search(line)
     if m:
@@ -443,6 +448,7 @@ DEFAULT_CONFIG = {
     "show_tips": True,
     "auto_update": True,
     "auto_tick": True,
+    "auto_profile": True,
     "user_dirs": {},
     "profile": "ตัวหลัก",
     "profiles": {},
@@ -857,11 +863,15 @@ class OverlayApp:
             self.tailer = None
             return
         last_area = None
+        last_char = None
         for ev in events:
             if ev[0] == "area":
                 last_area = ev
             elif ev[0] == "level":
                 self.player_level = ev[2]
+                last_char = ev[1]
+        if last_char:
+            self.auto_profile(last_char)
         # ตอนเปิดโปรแกรมครั้งแรก (ยังไม่เคยมีความคืบหน้า) ให้กระโดดไปโซนล่าสุดในเกม
         if last_area:
             self.area_level = last_area[2]
@@ -896,6 +906,7 @@ class OverlayApp:
                         changed = True
                     elif ev[0] == "level":
                         self.player_level = ev[2]
+                        self.auto_profile(ev[1])
                         changed = True
                 if self.status.startswith("⚠"):
                     self.status = "✓ กำลังอ่าน log อัตโนมัติ"
@@ -1091,6 +1102,21 @@ class OverlayApp:
         self.cfg.setdefault("profiles", {})[self.cfg.get("profile", "ตัวหลัก")] = {
             "index": self.tracker.index, "pos": self.cfg["pos"], "done": sorted(self.done)}
         save_config(self.cfg)
+
+    def auto_profile(self, name):
+        """สลับโปรไฟล์ตามชื่อตัวละครที่เล่นอยู่ (จับจากข้อความเลเวลอัปใน log)"""
+        if not self.cfg.get("auto_profile", True) or not name or name == self.cfg.get("profile"):
+            return
+        profiles = self.cfg.setdefault("profiles", {})
+        cur = self.cfg.get("profile", "ตัวหลัก")
+        if cur == "ตัวหลัก" and name not in profiles:
+            # ความคืบหน้าที่ทำไว้ก่อนรู้ชื่อ ย้ายไปเป็นของตัวละครนี้
+            profiles.pop(cur, None)
+            self.cfg["profile"] = name
+            self.save()
+        else:
+            self.switch_profile(name)
+        self.status = "👤 สลับเป็นตัวละคร %s อัตโนมัติ" % name
 
     def switch_profile(self, name):
         """แยกความคืบหน้าของแต่ละตัวละคร"""
