@@ -63,4 +63,4 @@
 
 ## สำหรับนักพัฒนา
 - ทดสอบ: `python -m unittest test_logic.py`
-- สร้าง .exe เอง: ดับเบิลคลิก `build_exe.bat` หรือ push tag `v*` ให้ GitHub Actions สร้างให้
+- สร้าง .exe เอง: ดับเบิลคลิก `build_exe.bat` หรือให้ GitHub Actions สร้างให้อัตโนมัติเมื่อโค้ดเปลี่ยน (ดูหน้า Releases)

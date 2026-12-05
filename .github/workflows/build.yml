@@ -1,7 +1,13 @@
 name: build-exe
+# สร้าง PoE2-Leveling-TH.exe ทุกครั้งที่โค้ดโปรแกรมเปลี่ยน แล้วปล่อยในหน้า Releases
+# (แก้แค่ guide_th.json ไม่ต้องสร้างใหม่ เพราะโปรแกรมโหลดไกด์ใหม่เองอัตโนมัติ)
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths:
+      - "leveling_overlay.py"
+      - "areas.json"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,11 +22,18 @@ jobs:
       - run: python -m unittest test_logic.py
       - run: python -m pip install pyinstaller
       - run: python -m PyInstaller --noconfirm --onefile --windowed --name PoE2-Leveling-TH --add-data "guide_th.json;." --add-data "areas.json;." leveling_overlay.py
+      - name: read version
+        id: ver
+        shell: bash
+        run: echo "v=$(python -c 'import leveling_overlay as L; print(L.APP_VERSION)')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: PoE2-Leveling-TH
           path: dist/PoE2-Leveling-TH.exe
-      - if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: PoE2 Leveling Guide TH v${{ steps.ver.outputs.v }}
+          target_commitish: ${{ github.sha }}
+          body: "ดาวน์โหลด PoE2-Leveling-TH.exe แล้วดับเบิลคลิกได้เลย (ไม่ต้องลง Python)"
           files: dist/PoE2-Leveling-TH.exe
