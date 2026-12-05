@@ -1,0 +1,2717 @@
+{
+ "revision": 1,
+ "game_version": "0.5.5 (Early Access)",
+ "updated": "2026-12-05",
+ "note": "ไกด์นี้อิงแพตช์ 0.5.5 (Act 1-4 + Interlude 3 อัน) เวอร์ชัน 1.0 ออก 11 ธ.ค. 2026 จะเปลี่ยน Interlude เป็น Act 5-6 ต้องอัปเดตไฟล์นี้หลังเกมออก",
+ "legend": {
+  "m": "ต้องทำ (เควสหลัก)",
+  "p": "รางวัลถาวร ห้ามพลาด",
+  "o": "ไม่บังคับ (ของ/เจมเสริม)",
+  "t": "คำแนะนำ"
+ },
+ "route": [
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_1"
+   ],
+   "name": "The Riverbank",
+   "th": "ริมฝั่งแม่น้ำ",
+   "lvl": "1",
+   "steps": [
+    [
+     "m",
+     "คุยกับชายบาดเจ็บ (Wounded Man) แล้วใส่อาวุธเริ่มต้น"
+    ],
+    [
+     "m",
+     "เปิดกล่องใหญ่ระหว่างทาง ใส่ของและเจมสกิลที่ได้"
+    ],
+    [
+     "m",
+     "ฆ่าบอส The Bloated Miller"
+    ],
+    [
+     "m",
+     "เดินผ่านหลังบอสเข้าเมือง Clearfell Encampment"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_town"
+   ],
+   "name": "Clearfell Encampment",
+   "th": "ค่ายเคลียร์เฟล (เมือง)",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุยกับ Renly รับเจมสกิล"
+    ],
+    [
+     "m",
+     "ออกประตูไปโซน Clearfell"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_2"
+   ],
+   "name": "Clearfell",
+   "th": "เคลียร์เฟล",
+   "lvl": "2-3",
+   "steps": [
+    [
+     "p",
+     "ฆ่า Beira of the Rotten Pack (อยู่ทางเหนือ) ได้ ต้านน้ำแข็ง +10% ถาวร"
+    ],
+    [
+     "o",
+     "ถ้ำ Mud Burrow มีบอส The Devourer ดรอปเจมสกิล"
+    ],
+    [
+     "o",
+     "Mysterious Campsite มีกล่อง Abandoned Stash ได้เจมสกิล"
+    ],
+    [
+     "m",
+     "เก็บ Waypoint ข้างทางเข้า Mud Burrow แล้วข้ามสะพานไป The Grelwood"
+    ],
+    [
+     "t",
+     "ฆ่า Beira แล้ว กลับไปคุย Renly ในเมืองได้ Support Gem"
+    ]
+   ],
+   "dirs": [
+    [
+     "N",
+     "Beira (รางวัลถาวร)"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_3"
+   ],
+   "name": "Mud Burrow",
+   "th": "โพรงโคลน (ไม่บังคับ)",
+   "lvl": "3",
+   "steps": [
+    [
+     "o",
+     "ฆ่า The Devourer ได้เจมสกิล แล้วออกกลับไป Clearfell"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_4"
+   ],
+   "name": "The Grelwood",
+   "th": "ป่าเกรลวูด",
+   "lvl": "3-5",
+   "steps": [
+    [
+     "m",
+     "หา Una แล้วคุยกับเธอ เก็บ Waypoint"
+    ],
+    [
+     "m",
+     "เข้า Grim Tangle เก็บ Waypoint แล้วออกมา"
+    ],
+    [
+     "t",
+     "ทางไป Red Vale: เดินตามแม่น้ำขึ้นไปทางต้นน้ำ"
+    ],
+    [
+     "o",
+     "ฆ่า Gerung, the Brambleghast ได้เจมสกิล"
+    ],
+    [
+     "o",
+     "กระท่อมหม้อต้มยา (Areagne) ได้ Support Gem + ขวดยา (แม่มดนี่ตีเจ็บ ระวัง)"
+    ],
+    [
+     "m",
+     "เข้า The Red Vale"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_5"
+   ],
+   "name": "The Red Vale",
+   "th": "หุบเขาแดง",
+   "lvl": "5-6",
+   "steps": [
+    [
+     "m",
+     "หาเสา Obelisk of Rust 3 ต้น เก็บ Runed Girdle จากแต่ละต้น"
+    ],
+    [
+     "m",
+     "ต้นสุดท้ายจะมีบอส The Rust King โผล่ ฆ่าได้เจมสกิล"
+    ],
+    [
+     "t",
+     "มีชั้นวางอาวุธในโซนนี้ ลองหาอาวุธอัปเกรด"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_town"
+   ],
+   "name": "Clearfell Encampment",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Renly รับ Runed Spikes"
+    ],
+    [
+     "m",
+     "วาร์ปไป The Grelwood"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_4"
+   ],
+   "name": "The Grelwood",
+   "th": "ป่าเกรลวูด (รอบ 2)",
+   "lvl": "5-6",
+   "steps": [
+    [
+     "m",
+     "กด Runic Seal 3 อันรอบต้นไม้ (เดินตามรากเรืองแสง)"
+    ],
+    [
+     "m",
+     "คุยกับ Una แล้ววาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_town"
+   ],
+   "name": "Clearfell Encampment",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุยกับ Una"
+    ],
+    [
+     "m",
+     "วาร์ปไป Grim Tangle"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_6"
+   ],
+   "name": "The Grim Tangle",
+   "th": "ดงเถาวัลย์มืด",
+   "lvl": "6",
+   "steps": [
+    [
+     "t",
+     "ตามโลงศพเรียงเป็นทาง = ทางไปสุสาน / ตามเห็ด = ทางไปบอสเสริม"
+    ],
+    [
+     "o",
+     "ฆ่า Ervig, the Rotted Druid ได้ Support Gem"
+    ],
+    [
+     "m",
+     "เข้า Cemetery of the Eternals"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_7"
+   ],
+   "name": "Cemetery of the Eternals",
+   "th": "สุสานนิรันดร์",
+   "lvl": "6-9",
+   "steps": [
+    [
+     "m",
+     "คุยกับ Lachlann the Lost"
+    ],
+    [
+     "m",
+     "เข้า Mausoleum of the Praetor (ชิ้นกุญแจ Draven) และ Tomb of the Consort (ชิ้นกุญแจ Asinia)"
+    ],
+    [
+     "m",
+     "ได้ครบ 2 ชิ้น เปิดประตู Memorial Gate ข้าง Lachlann"
+    ],
+    [
+     "m",
+     "ฆ่า Lachlann ได้แหวน + เจมสกิล"
+    ],
+    [
+     "m",
+     "ออกไป Hunting Grounds เก็บ Waypoint แล้ววาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_8"
+   ],
+   "name": "Mausoleum of the Praetor",
+   "th": "สุสานของ Praetor",
+   "lvl": "7-8",
+   "steps": [
+    [
+     "m",
+     "หา Draven ฆ่าแล้วเก็บ Draven's Memorial Key Piece"
+    ],
+    [
+     "o",
+     "สวิตช์ลับบนเสาใกล้โลงศพ (ไฟจะติดตอนเดินเข้าใกล้) ได้ Support Gem + ทอง"
+    ],
+    [
+     "m",
+     "ออก/วาร์ปกลับไปสุสาน"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_9"
+   ],
+   "name": "Tomb of the Consort",
+   "th": "หลุมศพของ Consort",
+   "lvl": "7-8",
+   "steps": [
+    [
+     "m",
+     "หา Asinia ฆ่าแล้วเก็บ Asinia's Memorial Key Piece"
+    ],
+    [
+     "o",
+     "สมบัติผีสิง (Haunted Treasure) ได้ Support Gem"
+    ],
+    [
+     "m",
+     "กลับไปเปิดประตูข้าง Lachlann"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_town"
+   ],
+   "name": "Clearfell Encampment",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุยกับ Finn, Una และ The Hooded One (ปลดล็อก Identify ไอเทม)"
+    ],
+    [
+     "m",
+     "วาร์ปไป Hunting Grounds"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_11"
+   ],
+   "name": "Hunting Grounds",
+   "th": "ทุ่งล่าสัตว์",
+   "lvl": "10",
+   "steps": [
+    [
+     "p",
+     "ฆ่า The Crowbell (ตามรอยเลือดจากกระดิ่งอีกา) ได้ +2 Skill Points ถาวร"
+    ],
+    [
+     "m",
+     "หาทางเข้า Freythorn เก็บ Waypoint แล้วออกมา"
+    ],
+    [
+     "m",
+     "หาทางเข้า Ogham Farmlands (ดูป้ายบอกทาง) เก็บ Waypoint แล้วออกมา"
+    ],
+    [
+     "o",
+     "ทำพิธี Ritual เล็กกลางโซน ได้ Support Gem และมีฝูงตั๊กแตนนำทางไป Freythorn"
+    ],
+    [
+     "m",
+     "วาร์ปไป Freythorn"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_12"
+   ],
+   "name": "Freythorn",
+   "th": "เฟรย์ธอร์น",
+   "lvl": "11-12",
+   "steps": [
+    [
+     "t",
+     "ควันจากแท่นใหญ่ตรงกลางชี้ไปหาแท่นเล็กแต่ละอัน"
+    ],
+    [
+     "m",
+     "เปิดแท่นพิธีเล็ก (Ritual Altar) ให้ครบ 3 อัน"
+    ],
+    [
+     "p",
+     "แท่นใหญ่: ฆ่า The King in the Mists ได้ Spirit +30 ถาวร + Spirit Gem"
+    ],
+    [
+     "t",
+     "เฟส 2 ระวังโทเท็มกับคำสาป หลบตามสัญญาณ"
+    ],
+    [
+     "o",
+     "ชำระ Ominous Altar แล้วไปรับ Charm จาก Finn ในเมือง"
+    ],
+    [
+     "m",
+     "วาร์ปไป Ogham Farmlands"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_13_1"
+   ],
+   "name": "Ogham Farmlands",
+   "th": "ไร่โอกัม",
+   "lvl": "12",
+   "steps": [
+    [
+     "p",
+     "เปิดกล่องพิณในบ้านใกล้ Checkpoint ได้ Una's Lute เอาไปให้ Una ในเมือง = +2 Skill Points ถาวร"
+    ],
+    [
+     "o",
+     "หมาแรร์ในวงกลมกลางทุ่ง ได้เจมสกิล"
+    ],
+    [
+     "m",
+     "เข้า Ogham Village"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_13_2"
+   ],
+   "name": "Ogham Village",
+   "th": "หมู่บ้านโอกัม",
+   "lvl": "12-13",
+   "steps": [
+    [
+     "t",
+     "เดินตามถนนหินไปเรื่อยๆ จะเจอบ้านช่างตีเหล็ก"
+    ],
+    [
+     "p",
+     "ตัวละครแรก: กดเครื่องมือช่าง (Smithing Tools) ในบ้าน ปลดล็อกโต๊ะ Salvage ถาวร"
+    ],
+    [
+     "o",
+     "หีบช่างตีเหล็กในบ้านเดียวกัน ได้ Rune + Artificer's Orb"
+    ],
+    [
+     "m",
+     "ฆ่า The Executioner (ทางเหนือหมู่บ้าน) ได้ Support Gem"
+    ],
+    [
+     "m",
+     "ขึ้นบันได ดึงคันโยก แล้วคุยกับ Leitis"
+    ],
+    [
+     "m",
+     "เข้า The Manor Ramparts"
+    ]
+   ],
+   "dirs": [
+    [
+     "N",
+     "The Executioner"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_14"
+   ],
+   "name": "The Manor Ramparts",
+   "th": "กำแพงคฤหาสน์",
+   "lvl": "13",
+   "steps": [
+    [
+     "o",
+     "เชือกแขวนคอใกล้ Checkpoint กดได้ Support Gem"
+    ],
+    [
+     "t",
+     "ก่อนเข้าคฤหาสน์ อัปเกรดขวดยาและเสื้อให้ใหม่ จะปลอดภัยกว่า"
+    ],
+    [
+     "m",
+     "เข้า Ogham Manor"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_15"
+   ],
+   "name": "Ogham Manor",
+   "th": "คฤหาสน์โอกัม",
+   "lvl": "13-14",
+   "steps": [
+    [
+     "p",
+     "ชั้นแรก: ฆ่า Candlemass, the Living Rite ได้ Life +20 ถาวร"
+    ],
+    [
+     "t",
+     "ลงทีละชั้น บันไดชั้นถัดไปมักอยู่ฝั่งตรงข้ามกับชั้นบน"
+    ],
+    [
+     "m",
+     "ชั้นล่างสุด: ฆ่าบอส Act 1 Count Geonor (แนะนำเลเวล 14)"
+    ],
+    [
+     "t",
+     "เฟส 2 กลิ้งหลบใต้ดาบ"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 1",
+   "zone": [
+    "g1_town"
+   ],
+   "name": "Clearfell Encampment",
+   "th": "จบ Act 1",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย NPC ทุกตัว (รับรางวัลเควสที่ค้าง เช่น พิณของ Una)"
+    ],
+    [
+     "m",
+     "คุย The Hooded One รับเควส Follow the Beast's Trail แล้วไป Act 2"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_1"
+   ],
+   "name": "Vastiri Outskirts",
+   "th": "ชานทะเลทรายวาสติรี",
+   "lvl": "14-15",
+   "steps": [
+    [
+     "m",
+     "คุย The Hooded One"
+    ],
+    [
+     "m",
+     "ฆ่า Rathbreaker"
+    ],
+    [
+     "m",
+     "คุย Zarka ได้เจมสกิล"
+    ],
+    [
+     "m",
+     "เข้า The Ardura Caravan (เมือง)"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "คาราวานอาร์ดูรา (เมือง)",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย The Hooded One และ Sekhema Asala"
+    ],
+    [
+     "t",
+     "Act 2 เดินทางด้วยแผนที่ทะเลทราย (Desert Map) ในเมือง"
+    ],
+    [
+     "m",
+     "ใช้แผนที่ไป Halani Gates คุย Asala แล้วกลับมา"
+    ],
+    [
+     "m",
+     "ใช้แผนที่ไป Mawdun Quarry"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_3a"
+   ],
+   "name": "The Halani Gates",
+   "th": "ประตูฮาลานี (ครั้งแรก)",
+   "lvl": "15",
+   "steps": [
+    [
+     "m",
+     "คุย Sekhema Asala แล้วกลับคาราวาน"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_10_1"
+   ],
+   "name": "Mawdun Quarry",
+   "th": "เหมืองหินมอว์ดัน",
+   "lvl": "15",
+   "steps": [
+    [
+     "o",
+     "หีบ Faridun War Cache ใกล้ Checkpoint ได้ Artificer's Orb"
+    ],
+    [
+     "m",
+     "เดินตาม Checkpoint ไป Mawdun Mine"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_10_2"
+   ],
+   "name": "Mawdun Mine",
+   "th": "เหมืองมอว์ดัน",
+   "lvl": "16",
+   "steps": [
+    [
+     "t",
+     "เดินตามรางรถไฟ เลือกทางที่รางต่อกัน จะไม่เจอทางตัน"
+    ],
+    [
+     "m",
+     "ฆ่า Rudja ได้เจมสกิล"
+    ],
+    [
+     "m",
+     "คุยกับ Risu ในกรง แล้ววาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "กลับคาราวาน",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Risu และ Sekhema Asala"
+    ],
+    [
+     "m",
+     "ใช้แผนที่ไป Traitor's Passage"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_2"
+   ],
+   "name": "Traitor's Passage",
+   "th": "ทางลับของผู้ทรยศ",
+   "lvl": "17",
+   "steps": [
+    [
+     "t",
+     "ทางแยกมีแค่จุดเดียว: ทางมีกระดาษเกลื่อน = ไปบอส Balbala / อีกทาง = ทางออก"
+    ],
+    [
+     "m",
+     "กดประตู Ancient Seal และ Runic Seal"
+    ],
+    [
+     "o",
+     "ฆ่า Balbala, the Traitor ได้เจมสกิล + Barya ไว้เข้า Trial (มีวิธีอื่นใน Deshar ถ้าบอสยาก)"
+    ],
+    [
+     "m",
+     "ขึ้นบันไดไป The Halani Gates"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_3"
+   ],
+   "name": "The Halani Gates",
+   "th": "ประตูฮาลานี",
+   "lvl": "18",
+   "steps": [
+    [
+     "m",
+     "เรียก Asala มาเปิดประตู (ถ้าเธอค้าง ให้รีเซ็ตที่ Checkpoint)"
+    ],
+    [
+     "o",
+     "ก่อนเปิดประตู เดินไปค้นเต็นท์ทหารด้านหน้า มีของ"
+    ],
+    [
+     "m",
+     "สู้ Jamanra (รอบแรก)"
+    ],
+    [
+     "m",
+     "ลงบันได แล้ววาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "กลับคาราวาน",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Shambrin, Zarka และ Asala"
+    ],
+    [
+     "m",
+     "ใช้แผนที่ไป Mastodon Badlands (ทำก่อน Keth)"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_5_1"
+   ],
+   "name": "Mastodon Badlands",
+   "th": "ดินแดนแมมมอธ",
+   "lvl": "19-20",
+   "steps": [
+    [
+     "o",
+     "ศาล Shrine of Bones ใกล้ Checkpoint ได้ Support Gem"
+    ],
+    [
+     "m",
+     "เข้า The Bone Pits"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_5_2"
+   ],
+   "name": "The Bone Pits",
+   "th": "หลุมกระดูก",
+   "lvl": "20-21",
+   "steps": [
+    [
+     "m",
+     "ฆ่าไฮยีนาจนดรอป Sun Clan Relic (ตัวสูงใหญ่ดรอปง่ายกว่า) เก็บไว้ใช้ที่ Valley of the Titans"
+    ],
+    [
+     "m",
+     "ฆ่า Iktab และ Ekbab เก็บงาช้าง Mastodon Tusks"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง คุย Zarka"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "กลับคาราวาน",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Zarka (ส่งงาช้าง)"
+    ],
+    [
+     "m",
+     "ใช้แผนที่ไป Keth"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_4_1"
+   ],
+   "name": "Keth",
+   "th": "เคธ",
+   "lvl": "22",
+   "steps": [
+    [
+     "m",
+     "ฆ่างูจนดรอป Kabala Clan Relic เก็บไว้ใช้ที่ Valley of the Titans"
+    ],
+    [
+     "p",
+     "ฆ่า Kabala, Constrictor Queen ในหลุมงู ได้ +2 Skill Points ถาวร"
+    ],
+    [
+     "o",
+     "ลงบันไดไป Abandoned Prayer ได้สร้อยคอ"
+    ],
+    [
+     "m",
+     "เข้า The Lost City"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_4_2"
+   ],
+   "name": "The Lost City",
+   "th": "นครที่สาบสูญ",
+   "lvl": "23",
+   "steps": [
+    [
+     "o",
+     "Golden Tomb ได้ Spirit Gem"
+    ],
+    [
+     "o",
+     "ฆ่า Ninth Treasure of Keth ได้ Jewel"
+    ],
+    [
+     "m",
+     "เข้า Buried Shrines"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_4_3"
+   ],
+   "name": "Buried Shrines",
+   "th": "ศาลเจ้าใต้ดิน",
+   "lvl": "23-24",
+   "steps": [
+    [
+     "o",
+     "เลือกเครื่องบูชา (ไฟ/น้ำ/สายฟ้า) ได้แหวนต้านธาตุ"
+    ],
+    [
+     "m",
+     "ลงไป Heart of Keth หาศาล Halani"
+    ],
+    [
+     "m",
+     "ฆ่า Azarian"
+    ],
+    [
+     "m",
+     "คุยเทพีแห่งน้ำ เก็บ Everburning Cinders จุด Essence of Water"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "กลับคาราวาน",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Zarka"
+    ],
+    [
+     "m",
+     "ใช้แผนที่ไป Valley of the Titans"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_6"
+   ],
+   "name": "Valley of the Titans",
+   "th": "หุบเขาไททัน",
+   "lvl": "25",
+   "steps": [
+    [
+     "t",
+     "หัวไททันที่ฝังดิน = ทางเข้าหุบเล็กที่มีผนึก"
+    ],
+    [
+     "m",
+     "กดผนึก Ancient Seal 3 อันรอบขอบแผนที่"
+    ],
+    [
+     "p",
+     "หาแท่น Relic Altar (ทางแยกข้าง) วาง Relic 2 อัน ได้ช่อง Charm +1 ถาวร + เลือกโบนัส Charm"
+    ],
+    [
+     "m",
+     "เข้า The Titan Grotto"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_7"
+   ],
+   "name": "The Titan Grotto",
+   "th": "ถ้ำไททัน",
+   "lvl": "25-26",
+   "steps": [
+    [
+     "m",
+     "ฆ่า Zalmarath, the Colossus ได้ Flame Ruby"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "กลับคาราวาน",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Zarka และ Asala"
+    ],
+    [
+     "m",
+     "เป่าแตรบนหลังคาราวาน แล้วคุย Asala"
+    ],
+    [
+     "m",
+     "ใช้แผนที่ไป Deshar"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_8"
+   ],
+   "name": "Deshar",
+   "th": "เดชาร์",
+   "lvl": "26-27",
+   "steps": [
+    [
+     "p",
+     "หาศพ Fallen Dekhara ใกล้หอคอย ได้ +2 Skill Points ถาวร"
+    ],
+    [
+     "m",
+     "เก็บจดหมายจาก Lihl Lima ไปส่ง Shambrin ในเมือง"
+    ],
+    [
+     "o",
+     "ฆ่าแร้ง 2 ตัวในพื้นที่ข้าง ได้ Djinn Barya เลเวล 28 (ใช้เข้า Trial แทนของ Balbala)"
+    ],
+    [
+     "m",
+     "เข้า Path of Mourning"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_9_1"
+   ],
+   "name": "Path of Mourning",
+   "th": "เส้นทางแห่งการไว้ทุกข์",
+   "lvl": "27",
+   "steps": [
+    [
+     "o",
+     "เหตุการณ์แจกัน (มอนแรร์ 4 ตัว) ได้ Support Gem"
+    ],
+    [
+     "m",
+     "เดินไปทางออก เข้า The Spires of Deshar"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_9_2"
+   ],
+   "name": "The Spires of Deshar",
+   "th": "ยอดหอคอยเดชาร์",
+   "lvl": "27-28",
+   "steps": [
+    [
+     "p",
+     "กดศาล Sisters of Garukhan ได้ ต้านสายฟ้า +10% ถาวร"
+    ],
+    [
+     "m",
+     "ฆ่า Tor Gul (ยากที่สุดของ Act 2 เติมต้านสายฟ้าให้เต็ม)"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง คุย Asala"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "กลับคาราวาน",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Asala (2 ครั้ง)"
+    ],
+    [
+     "m",
+     "ไป Trial of the Sekhemas เพื่อเลือก Ascendancy (แนะนำเลเวล 28)"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_13"
+   ],
+   "name": "Trial of the Sekhemas",
+   "th": "การทดสอบเซเคมา (Ascendancy)",
+   "lvl": "28",
+   "steps": [
+    [
+     "t",
+     "เลือก Barya เลเวล 28 จากแร้งใน Deshar ถ้ามี (ง่ายกว่า)"
+    ],
+    [
+     "t",
+     "เลือกห้อง: Ritual > Chalice > Hourglass > Gauntlet"
+    ],
+    [
+     "p",
+     "ผ่านการทดสอบ ได้ Ascendancy ครั้งแรก (2 แต้ม)"
+    ],
+    [
+     "m",
+     "กลับเมือง แล้วไป The Dreadnought"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_12"
+   ],
+   "name": "The Dreadnought",
+   "th": "เรือรบเดรดนอต",
+   "lvl": "28-29",
+   "steps": [
+    [
+     "m",
+     "ฆ่าบอส Act 2 Jamanra, the Abomination"
+    ],
+    [
+     "t",
+     "ตีให้สตันก่อนเฟสรั้วสายฟ้า จะง่ายขึ้น"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 2",
+   "zone": [
+    "g2_town"
+   ],
+   "name": "The Ardura Caravan",
+   "th": "จบ Act 2",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "ส่งเควสที่ค้าง (จดหมาย Shambrin ฯลฯ)"
+    ],
+    [
+     "m",
+     "ออกซ้ายบน คุย The Hooded One"
+    ],
+    [
+     "m",
+     "คุย Asala เลือก Travel to the Sandswept Marsh ไป Act 3"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_1"
+   ],
+   "name": "Sandswept Marsh",
+   "th": "บึงทราย",
+   "lvl": "30",
+   "steps": [
+    [
+     "m",
+     "คุย The Hooded One"
+    ],
+    [
+     "o",
+     "ฆ่า Rootdredge ได้เจมสกิล"
+    ],
+    [
+     "o",
+     "ศพบนต้นไม้แขวน ได้แหวน + เจมสกิล"
+    ],
+    [
+     "m",
+     "เข้า Ziggurat Encampment (เมือง)"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_town"
+   ],
+   "name": "Ziggurat Encampment",
+   "th": "ค่ายซิกกูแรต (เมือง)",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Alva, Oswald และ The Hooded One"
+    ],
+    [
+     "t",
+     "ซื้อขวดยาอัปเกรดจาก Servi"
+    ],
+    [
+     "m",
+     "ออกทางบนไป Jungle Ruins"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_3"
+   ],
+   "name": "Jungle Ruins",
+   "th": "ซากป่าดงดิบ",
+   "lvl": "30-31",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint คุยกับคนที่แคมป์นักสำรวจ (จะบอกทางบนแผนที่เล็ก)"
+    ],
+    [
+     "p",
+     "ฆ่า Mighty Silverfist (กอริลล่า) ได้ +2 Skill Points ถาวร"
+    ],
+    [
+     "t",
+     "หลบท่าทุบไปด้านข้าง คลื่นวิ่งไปตามทิศที่มันตี"
+    ],
+    [
+     "m",
+     "ค้นศพ Jungle Grave เอาเข็มขัดไปให้ Servi"
+    ],
+    [
+     "o",
+     "Troubled Camp ได้ถุงมือแรร์"
+    ],
+    [
+     "m",
+     "เข้า The Venom Crypts"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_4"
+   ],
+   "name": "The Venom Crypts",
+   "th": "สุสานพิษ",
+   "lvl": "31-32",
+   "steps": [
+    [
+     "m",
+     "หาศพ เก็บ Orok Poison"
+    ],
+    [
+     "o",
+     "เหตุการณ์โลงศพ ได้ Support Gem"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง ส่งยาพิษให้ Servi"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_town"
+   ],
+   "name": "Ziggurat Encampment",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "p",
+     "ส่ง Orok Poison ให้ Servi เลือกโบนัสถาวร 1 อย่าง (เปลี่ยนไม่ได้): Stun Threshold +25% (นิยมสุด) / Ailment Threshold +30% / Mana Regen +25%"
+    ],
+    [
+     "m",
+     "กลับ Jungle Ruins แล้วไป Infested Barrens"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_2_1"
+   ],
+   "name": "Infested Barrens",
+   "th": "ดินแดนรกร้างติดเชื้อ",
+   "lvl": "31-32",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint หา Alva แล้วคุย"
+    ],
+    [
+     "o",
+     "Troubled Camp ได้รองเท้าแรร์"
+    ],
+    [
+     "m",
+     "เข้า Chimeral Wetlands"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_5"
+   ],
+   "name": "Chimeral Wetlands",
+   "th": "บึงคิเมรา",
+   "lvl": "32-33",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint"
+    ],
+    [
+     "o",
+     "Ravaged Camp ได้ชุดเกราะแรร์ + สมุดบอกตำแหน่งวิหาร"
+    ],
+    [
+     "m",
+     "เข้า Temple of Chaos"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_10_airlock"
+   ],
+   "name": "Temple of Chaos",
+   "th": "วิหารแห่งความโกลาหล",
+   "lvl": "33",
+   "steps": [
+    [
+     "m",
+     "ฆ่า Xyclucian, the Chimera เก็บ Inscribed Ultimatum"
+    ],
+    [
+     "p",
+     "ใช้ Ultimatum ที่ทางเข้า Trial of Chaos ผ่านแล้วได้ Ascendancy แต้ม 3-4 (ทำทีหลังได้ถ้ายังไม่พร้อม)"
+    ],
+    [
+     "t",
+     "ใน Trial เลือกม็อดที่ไม่อันตราย หลีกเลี่ยงม็อดสายฟ้าถ้าต้านยังต่ำ"
+    ],
+    [
+     "m",
+     "เข้า Jiquani's Machinarium ที่อยู่หลังบอส"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_6_1"
+   ],
+   "name": "Jiquani's Machinarium",
+   "th": "โรงจักรของจิควานี",
+   "lvl": "33",
+   "steps": [
+    [
+     "m",
+     "คุย Alva เก็บ Small Soul Core ใส่แท่นหินข้างเธอ"
+    ],
+    [
+     "m",
+     "เก็บ Small Soul Core ที่เหลือ (มีทั้งหมด 4 อัน)"
+    ],
+    [
+     "p",
+     "ใช้ Core เปิดประตู Blackjaw ฆ่า Blackjaw, the Remnant ได้ Flame Core = ต้านไฟ +10% ถาวร"
+    ],
+    [
+     "m",
+     "ใช้ Core เปิดประตูไป Jiquani's Sanctum"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_6_2"
+   ],
+   "name": "Jiquani's Sanctum",
+   "th": "วิหารของจิควานี",
+   "lvl": "33-34",
+   "steps": [
+    [
+     "m",
+     "เก็บ Medium Soul Core 2 อัน ใส่เครื่องกำเนิดไฟฟ้า"
+    ],
+    [
+     "m",
+     "กลับจุดเริ่ม กด Large Soul Core"
+    ],
+    [
+     "m",
+     "ฆ่า Zicoatl, Warden of the Core เก็บ Core"
+    ],
+    [
+     "m",
+     "วาร์ปไป Jungle Ruins"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_3"
+   ],
+   "name": "Jungle Ruins",
+   "th": "ซากป่าดงดิบ (รอบ 2)",
+   "lvl": "34",
+   "steps": [
+    [
+     "m",
+     "ใส่ Large Soul Core ที่แท่นหิน ทางเข้า Matlan Waterways จะโผล่"
+    ],
+    [
+     "m",
+     "เข้า The Matlan Waterways"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_2_2"
+   ],
+   "name": "The Matlan Waterways",
+   "th": "ทางน้ำมัตลาน",
+   "lvl": "35",
+   "steps": [
+    [
+     "m",
+     "เดินเหยียบแผ่นกด (Pressure Pad) ให้ครบ ทางน้ำช่วงท้ายจะแห้ง เดินผ่านได้"
+    ],
+    [
+     "o",
+     "กระท่อม Narag ได้อาวุธแรร์ + Whetstone"
+    ],
+    [
+     "t",
+     "ทางเข้า Azak Bog อยู่ข้างโซนนี้"
+    ],
+    [
+     "m",
+     "เข้า The Azak Bog"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_7"
+   ],
+   "name": "The Azak Bog",
+   "th": "บึงอาซัก",
+   "lvl": "33-35",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint"
+    ],
+    [
+     "t",
+     "ห้องบอสอยู่มุมขวาบนเสมอ"
+    ],
+    [
+     "p",
+     "ฆ่า Ignagduk, the Bog Witch เก็บกะโหลก = Spirit +30 ถาวร + Spirit Gem"
+    ],
+    [
+     "o",
+     "เอาหอก Ignagduk ไปให้ Servi ได้เลือก Charm"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง"
+    ]
+   ],
+   "dirs": [
+    [
+     "NE",
+     "ห้องบอส Ignagduk"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_town"
+   ],
+   "name": "Ziggurat Encampment",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "ลงชั้นล่าง คุย Alva"
+    ],
+    [
+     "m",
+     "ออกทางล่างไป The Drowned City"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_8"
+   ],
+   "name": "The Drowned City",
+   "th": "นครจมน้ำ",
+   "lvl": "35-36",
+   "steps": [
+    [
+     "m",
+     "หาทางเข้า Apex of Filth เก็บ Waypoint แล้วออกมา"
+    ],
+    [
+     "m",
+     "หาทางเข้า The Molten Vault เก็บ Waypoint"
+    ],
+    [
+     "t",
+     "ลูกบอลจมน้ำสีเขียวน้ำทะเล บังจอและฆ่าได้ถ้ายืนนาน เดินต่อเรื่อยๆ"
+    ],
+    [
+     "m",
+     "เข้า The Molten Vault (ตัวละครแรก) หรือวาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_9"
+   ],
+   "name": "The Molten Vault",
+   "th": "ห้องนิรภัยลาวา",
+   "lvl": "36",
+   "steps": [
+    [
+     "p",
+     "ตัวละครแรก: ฆ่า Mektul, the Forgemaster เอาค้อนไปให้ Oswald = ปลดล็อกโต๊ะ Reforging ถาวร"
+    ],
+    [
+     "t",
+     "มีเวลาประมาณ 4 นาทีก่อนลาวาท่วม เลเวลให้สูงและใส่ต้านไฟ"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง คุย Oswald"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_town"
+   ],
+   "name": "Ziggurat Encampment",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Oswald (ส่งค้อน)"
+    ],
+    [
+     "m",
+     "วาร์ปไป Apex of Filth"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_11"
+   ],
+   "name": "Apex of Filth",
+   "th": "ยอดแห่งความโสโครก",
+   "lvl": "36-37",
+   "steps": [
+    [
+     "o",
+     "หาเห็ด 3 ดอก ใช้หม้อต้ม ได้ขวดยาคุณภาพดี"
+    ],
+    [
+     "m",
+     "ฆ่า Queen of Filth ได้ Temple Door Idol"
+    ],
+    [
+     "t",
+     "อยู่ใกล้บอสไว้ ถ้าวิ่งห่างมันจะใช้ท่ากลิ้งทุบ"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_town"
+   ],
+   "name": "Ziggurat Encampment",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "ลงชั้นล่าง คุย Alva"
+    ],
+    [
+     "m",
+     "เข้าประตูหลัง Alva ไป Temple of Kopec"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_12"
+   ],
+   "name": "Temple of Kopec",
+   "th": "วิหารโคเปก",
+   "lvl": "37",
+   "steps": [
+    [
+     "t",
+     "แต่ละชั้นเป็นสามเหลี่ยม เช็กมุมไกลก่อน ทางขึ้นมักอยู่ตรงนั้น"
+    ],
+    [
+     "t",
+     "แสงแดดในวิหารทำให้ไหม้สะสม เดินในเงาเมื่อทำได้"
+    ],
+    [
+     "m",
+     "ชั้นบนสุด: ฆ่า Ketzuli, High Priest of the Sun"
+    ],
+    [
+     "m",
+     "คุย Alva รอบทเล่าเรื่อง แล้วกลับเมืองเข้าประตู Gateway"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_14"
+   ],
+   "name": "Utzaal",
+   "th": "อุตซาล",
+   "lvl": "38-39",
+   "steps": [
+    [
+     "t",
+     "แผนที่เหมือน Drowned City เดินตามถนนปูหินไปหาบอส"
+    ],
+    [
+     "m",
+     "ฆ่า Vaal Goliath (ตัวใหญ่มีถังบนไหล่) จนได้ Sacrificial Heart เก็บไว้"
+    ],
+    [
+     "m",
+     "ฆ่า Viper Napuatzi"
+    ],
+    [
+     "m",
+     "เข้า Aggorat"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_16"
+   ],
+   "name": "Aggorat",
+   "th": "อักโกรัต",
+   "lvl": "39-40",
+   "steps": [
+    [
+     "t",
+     "ตามเสียงคนประกาศจะไปถูกทาง"
+    ],
+    [
+     "p",
+     "แท่นบูชามุมขวาบน: วาง Sacrificial Heart แล้วแทงด้วยมีด ได้ +2 Skill Points ถาวร"
+    ],
+    [
+     "m",
+     "เข้า The Black Chambers (มุมซ้ายบน)"
+    ]
+   ],
+   "dirs": [
+    [
+     "NE",
+     "แท่นบูชา (+2 แต้ม)"
+    ],
+    [
+     "NW",
+     "ทางไป Black Chambers"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_17"
+   ],
+   "name": "The Black Chambers",
+   "th": "ห้องดำ",
+   "lvl": "40-42",
+   "steps": [
+    [
+     "m",
+     "ฆ่าบอส Act 3 Doryani, Royal Thaumaturge (3 เฟส)"
+    ],
+    [
+     "t",
+     "รอของดรอปประมาณ 30 วิ แล้ววาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 3",
+   "zone": [
+    "g3_town"
+   ],
+   "name": "Ziggurat Encampment",
+   "th": "จบ Act 3",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Doryani 2 ครั้ง แล้วคุย Alva, The Hooded One, Alva"
+    ],
+    [
+     "m",
+     "ไป Act 4 (Kingsmarch)"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_town"
+   ],
+   "name": "Kingsmarch",
+   "th": "คิงส์มาร์ช (เมืองท่า)",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Doryani, Alva, Tujen (รับเควส)"
+    ],
+    [
+     "p",
+     "คุย Farrow รับเควส The Runeseeker (ปลดล็อก Verisium Anvil จบที่ Plunder's Point)"
+    ],
+    [
+     "t",
+     "Act 4 เดินทางด้วยเรือ: คุย Makoru บนเรือแล้วเลือกเกาะ"
+    ],
+    [
+     "m",
+     "ล่องเรือไป Whakapanu Island"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_3_1"
+   ],
+   "name": "Whakapanu Island",
+   "th": "เกาะวากาปานู",
+   "lvl": "42-43",
+   "steps": [
+    [
+     "m",
+     "หาศพโจรสลัดกลายเป็นหินริมหาด เก็บ Torn Map (1/4)"
+    ],
+    [
+     "o",
+     "Shark Pit: ฆ่าฉลาม เก็บครีบไปให้ Kaimana ได้เจม + พรถาวร"
+    ],
+    [
+     "m",
+     "เข้า Singing Caverns"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_3_2"
+   ],
+   "name": "Singing Caverns",
+   "th": "ถ้ำเสียงเพลง",
+   "lvl": "43",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint"
+    ],
+    [
+     "m",
+     "ฆ่า Diamora"
+    ],
+    [
+     "m",
+     "คุย The Hooded One แล้ววาร์ปกลับเมือง"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_town"
+   ],
+   "name": "Kingsmarch",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "p",
+     "คุย Ange รับ Hideout (บ้าน) เคลียร์แล้วคุยอีกรอบ ปลดล็อก Hideout + ระบบเทรด"
+    ],
+    [
+     "m",
+     "ล่องเรือไป Shrike Island"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_7"
+   ],
+   "name": "Shrike Island",
+   "th": "เกาะนกอีเสือ",
+   "lvl": "43-44",
+   "steps": [
+    [
+     "m",
+     "รังศพ (Impaled Karui) เก็บ Torn Map (2/4)"
+    ],
+    [
+     "m",
+     "ฆ่า Scourge of the Skies"
+    ],
+    [
+     "m",
+     "คุย The Hooded One แล้วล่องเรือไป Abandoned Prison"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_5_1"
+   ],
+   "name": "Abandoned Prison",
+   "th": "คุกร้าง",
+   "lvl": "44",
+   "steps": [
+    [
+     "m",
+     "ฆ่ามอนจนดรอป Chapel Key"
+    ],
+    [
+     "p",
+     "เปิดโบสถ์ ฆ่า Forael เลือกพร Goddess of Justice ถาวร: ฟื้น Life จากขวด +30% หรือ Mana จากขวด +30%"
+    ],
+    [
+     "o",
+     "Armoury ฆ่าตัวเอลีทได้ Jewel"
+    ],
+    [
+     "m",
+     "เข้า Solitary Confinement"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_5_2"
+   ],
+   "name": "Solitary Confinement",
+   "th": "ห้องขังเดี่ยว",
+   "lvl": "44",
+   "steps": [
+    [
+     "m",
+     "ฆ่า The Prisoner"
+    ],
+    [
+     "m",
+     "คุย The Hooded One แล้วล่องเรือไป Isle of Kin"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_1_1"
+   ],
+   "name": "Isle of Kin",
+   "th": "เกาะเครือญาติ",
+   "lvl": "45",
+   "steps": [
+    [
+     "m",
+     "ศพกะลาสีถูกถลกหนังใกล้ชายฝั่ง เก็บ Torn Map (3/4)"
+    ],
+    [
+     "o",
+     "Beast Pen ฆ่า Mimok ได้ Support Gem"
+    ],
+    [
+     "o",
+     "Primal Arena ฆ่า Blind Beast ได้ Rune"
+    ],
+    [
+     "m",
+     "เข้า Volcanic Warrens"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_1_2"
+   ],
+   "name": "Volcanic Warrens",
+   "th": "อุโมงค์ภูเขาไฟ",
+   "lvl": "45-46",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint"
+    ],
+    [
+     "o",
+     "Magma Twins: ฆ่าตัวสายฟ้าก่อนได้แหวน Ruby / ตัวไฟก่อนได้แหวน Topaz"
+    ],
+    [
+     "m",
+     "ฆ่า Krutog, Lord of Kin ที่บัลลังก์"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง แล้วล่องเรือไป Eye of Hinekora"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_4_1"
+   ],
+   "name": "Eye of Hinekora",
+   "th": "ดวงตาฮิเนโคระ",
+   "lvl": "46-47",
+   "steps": [
+    [
+     "m",
+     "กดบ่อน้ำ ปล่อย Matiki ออกจากกรง"
+    ],
+    [
+     "o",
+     "หีบหลังน้ำตก ได้ Spirit Gem"
+    ],
+    [
+     "m",
+     "ทำบททดสอบ 3 อัน (ไฟ, ธรรมชาติ, น้ำแข็ง)"
+    ],
+    [
+     "p",
+     "แท่น Silent Hall ทำ Pay Respects แล้วคุย Navali ได้ Mana +5% ถาวร"
+    ],
+    [
+     "m",
+     "เข้า Halls of the Dead"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_4_2"
+   ],
+   "name": "Halls of the Dead",
+   "th": "โถงแห่งความตาย",
+   "lvl": "47",
+   "steps": [
+    [
+     "m",
+     "ทำ Trial of Ngakanu ให้ครบ 3 บททดสอบ"
+    ],
+    [
+     "p",
+     "เลือกรอยสัก 3 ครั้ง (ถาวร): แนะนำ ต้านธาตุ +5% ทุกอัน หรือเลือก Str/Dex/Int +5"
+    ],
+    [
+     "m",
+     "ฆ่า Yama the White"
+    ],
+    [
+     "m",
+     "เข้า Trial of the Ancestors"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_4_3"
+   ],
+   "name": "Trial of the Ancestors",
+   "th": "บททดสอบบรรพบุรุษ",
+   "lvl": "47-48",
+   "steps": [
+    [
+     "p",
+     "คุย Navali และ Hinekora ได้ +2 Skill Points ถาวร"
+    ],
+    [
+     "m",
+     "วาร์ปกลับ แล้วล่องเรือไป Kedge Bay"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_2_1"
+   ],
+   "name": "Kedge Bay",
+   "th": "อ่าวเคดจ์",
+   "lvl": "47-48",
+   "steps": [
+    [
+     "m",
+     "หีบ Dead Man's Chest / Smuggler's Stash เก็บ Torn Map (4/4)"
+    ],
+    [
+     "o",
+     "Doran, the Deft (Rogue Exile ใกล้ทางเข้า) ตีเจ็บแต่ของดี"
+    ],
+    [
+     "m",
+     "เข้า Journey's End"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_2_2"
+   ],
+   "name": "Journey's End",
+   "th": "สุดปลายทาง",
+   "lvl": "48-49",
+   "steps": [
+    [
+     "m",
+     "คุย Tujen ฆ่า Captain Hartlin เก็บ Verisium"
+    ],
+    [
+     "m",
+     "คุย Freya Hartlin"
+    ],
+    [
+     "m",
+     "กดโทเท็ม ฆ่า Omniphobia"
+    ],
+    [
+     "p",
+     "กลับเมืองคุย Tujen (ส่งเควส) ได้ +2 Skill Points ถาวร"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_town"
+   ],
+   "name": "Kingsmarch",
+   "th": "กลับเมือง",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย Tujen ส่งเควส"
+    ],
+    [
+     "p",
+     "ให้ Torn Map ครบ 4 ชิ้นกับ Makoru แล้วล่องเรือไป Plunder's Point"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_13"
+   ],
+   "name": "Plunder's Point",
+   "th": "แหลมปล้นสะดม",
+   "lvl": "49",
+   "steps": [
+    [
+     "m",
+     "คุย Dannig เริ่ม Expedition"
+    ],
+    [
+     "p",
+     "ไปถึง Deserted Post เรียก Farrow จบเควส The Runeseeker (ปลดล็อก Runesmithing)"
+    ],
+    [
+     "m",
+     "ล่องเรือไป Arastas"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_8a",
+    "g4_8b"
+   ],
+   "name": "Arastas",
+   "th": "อะราสตัส",
+   "lvl": "49-50",
+   "steps": [
+    [
+     "m",
+     "หา Missionari Lorandis ตามไปทำลายโล่"
+    ],
+    [
+     "o",
+     "ระฆังเย็น = Exalted Orb 3 ลูก / ระฆังเช้า = Regal Orb 3 ลูก (เลือกได้อันเดียว)"
+    ],
+    [
+     "m",
+     "ฆ่า Torvian (ล่อให้มันขว้างหินใส่นักบวช 2 คนข้างบน)"
+    ],
+    [
+     "m",
+     "เข้า The Excavation"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_10"
+   ],
+   "name": "The Excavation",
+   "th": "แหล่งขุดค้น",
+   "lvl": "50-51",
+   "steps": [
+    [
+     "m",
+     "ฆ่า Benedictus ที่ Precursor Forge"
+    ],
+    [
+     "m",
+     "คุย The Hooded One"
+    ],
+    [
+     "m",
+     "วาร์ปกลับเมือง ล่องเรือไป Ngakanu"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_11_1a",
+    "g4_11_1b"
+   ],
+   "name": "Ngakanu",
+   "th": "งากานู",
+   "lvl": "51",
+   "steps": [
+    [
+     "o",
+     "ฆ่า Mad Butcher ในกระท่อมใหญ่ได้ของ"
+    ],
+    [
+     "m",
+     "เข้า Heart of the Tribe"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_11_2"
+   ],
+   "name": "Heart of the Tribe",
+   "th": "หัวใจของเผ่า",
+   "lvl": "52",
+   "steps": [
+    [
+     "o",
+     "เปิดหีบใน Meeting House"
+    ],
+    [
+     "m",
+     "ฆ่าบอส Act 4 Tavakai แล้วคุยกับเขา"
+    ],
+    [
+     "m",
+     "กลับไปหา The Hooded One ปลดล็อก Interlude"
+    ]
+   ]
+  },
+  {
+   "act": "Act 4",
+   "zone": [
+    "g4_town"
+   ],
+   "name": "Kingsmarch",
+   "th": "จบ Act 4",
+   "lvl": "เมือง",
+   "steps": [
+    [
+     "m",
+     "คุย The Hooded One เลือก Interlude (ทำลำดับไหนก่อนก็ได้ โปรแกรมจะตามให้เอง)"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 1",
+   "zone": [
+    "p1_town"
+   ],
+   "name": "The Refuge",
+   "th": "ที่หลบภัย (Ogham)",
+   "lvl": "52",
+   "steps": [
+    [
+     "m",
+     "คุย The Hooded One"
+    ],
+    [
+     "m",
+     "ไป Scorched Farmlands"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 1",
+   "zone": [
+    "p1_1"
+   ],
+   "name": "Scorched Farmlands",
+   "th": "ไร่ไหม้เกรียม",
+   "lvl": "52",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint"
+    ],
+    [
+     "t",
+     "ทางเหนือไป Blackwood ถูกความมืดปิดอยู่ ต้องไป Stones of Serle (ใต้) ก่อน"
+    ],
+    [
+     "o",
+     "บอสคู่ Isolde & Heldra (ทางตะวันออก)"
+    ],
+    [
+     "m",
+     "ไป Stones of Serle"
+    ]
+   ],
+   "dirs": [
+    [
+     "S",
+     "Stones of Serle (ทำก่อน)"
+    ],
+    [
+     "N",
+     "Blackwood (เปิดทีหลัง)"
+    ],
+    [
+     "E",
+     "บอสเสริม Isolde & Heldra"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 1",
+   "zone": [
+    "p1_2"
+   ],
+   "name": "Stones of Serle",
+   "th": "หินแห่งเซิร์ล",
+   "lvl": "52",
+   "steps": [
+    [
+     "m",
+     "กดหิน Runed Megalith ให้ครบ 6 อัน เพื่อปลดคำสาปความมืด"
+    ],
+    [
+     "m",
+     "กลับไปทางเหนือ เข้า The Blackwood"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 1",
+   "zone": [
+    "p1_3"
+   ],
+   "name": "The Blackwood",
+   "th": "ป่าดำ",
+   "lvl": "52-53",
+   "steps": [
+    [
+     "m",
+     "เดินผ่านไป Holten"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 1",
+   "zone": [
+    "p1_4"
+   ],
+   "name": "Holten",
+   "th": "โฮลเทน",
+   "lvl": "53",
+   "steps": [
+    [
+     "m",
+     "ฆ่าบอสคู่ Godwin & Sigbert"
+    ],
+    [
+     "t",
+     "จากตรงนี้แยก 2 ทาง ต้องทำทั้งคู่: Wolvenhold และ Holten Estate"
+    ],
+    [
+     "m",
+     "ไป Wolvenhold"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 1",
+   "zone": [
+    "p1_5"
+   ],
+   "name": "Wolvenhold",
+   "th": "วูล์ฟเวนโฮลด์",
+   "lvl": "53",
+   "steps": [
+    [
+     "p",
+     "ฆ่า Oswin, the Dread Warden ใช้ Warden's Ledger ได้ +2 Skill Points ถาวร"
+    ],
+    [
+     "m",
+     "กลับ Holten ไป Holten Estate"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 1",
+   "zone": [
+    "p1_6"
+   ],
+   "name": "Holten Estate",
+   "th": "คฤหาสน์โฮลเทน",
+   "lvl": "53",
+   "steps": [
+    [
+     "m",
+     "ขึ้นบันได 2 ชั้นไปลานคฤหาสน์"
+    ],
+    [
+     "m",
+     "ฆ่า Thane Wulfric & Lady Elswyth จบ Interlude 1"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 2",
+   "zone": [
+    "p2_town"
+   ],
+   "name": "Khari Bazaar",
+   "th": "ตลาดคาริ",
+   "lvl": "54",
+   "steps": [
+    [
+     "m",
+     "ไป Khari Crossing"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 2",
+   "zone": [
+    "p2_1"
+   ],
+   "name": "Khari Crossing",
+   "th": "ทางข้ามคาริ",
+   "lvl": "54",
+   "steps": [
+    [
+     "p",
+     "ทิศตะวันออกเฉียงใต้: ฆ่า Akthi & Anundr (หนอน+แมงป่อง) แล้วคุย Risu ได้ +2 Skill Points ถาวร (ไกด์ต่างประเทศระบุไว้ ยังไม่ได้ยืนยันในเกม)"
+    ],
+    [
+     "p",
+     "Molten Shrine (ตะวันออกเฉียงเหนือ) ลง Skullmaw Stairway หาผนึก = Life +5% ถาวร"
+    ],
+    [
+     "m",
+     "ตามป้าย Wayfinder ไปทางตะวันตก เข้า Pools of Khatal"
+    ]
+   ],
+   "dirs": [
+    [
+     "SE",
+     "Akthi & Anundr"
+    ],
+    [
+     "NE",
+     "Molten Shrine (Life +5%)"
+    ],
+    [
+     "W",
+     "Pools of Khatal"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 2",
+   "zone": [
+    "p2_2"
+   ],
+   "name": "Pools of Khatal",
+   "th": "สระคาทัล",
+   "lvl": "54",
+   "steps": [
+    [
+     "m",
+     "เก็บ Waypoint เข้า Sel Khari Sanctuary"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 2",
+   "zone": [
+    "p2_3"
+   ],
+   "name": "Sel Khari Sanctuary",
+   "th": "วิหารเซลคาริ",
+   "lvl": "54-55",
+   "steps": [
+    [
+     "o",
+     "วาง Barya 2 อันบนแท่น ได้เลือกเครื่องประดับแรร์ 2 ชิ้น"
+    ],
+    [
+     "m",
+     "ท้ายโซน: ฆ่า Elzarah, the Cobra Lord"
+    ],
+    [
+     "m",
+     "ไป Galai Gates / Qimah"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 2",
+   "zone": [
+    "p2_5"
+   ],
+   "name": "Galai Gates",
+   "th": "ประตูกาไล",
+   "lvl": "55",
+   "steps": [
+    [
+     "t",
+     "Molten Shrine อยู่แถวนี้ (ถ้ายังไม่ได้ Life +5% ให้กลับไปทำ)"
+    ],
+    [
+     "m",
+     "ไป Qimah"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 2",
+   "zone": [
+    "p2_6"
+   ],
+   "name": "Qimah",
+   "th": "คิมาห์",
+   "lvl": "55",
+   "steps": [
+    [
+     "p",
+     "เสา Orbala's Pillar เลือกพร 1 จาก 7 (กลับมาเปลี่ยนได้)"
+    ],
+    [
+     "m",
+     "เรียก Jado เปิดทางเข้า Qimah Reservoir"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 2",
+   "zone": [
+    "p2_7"
+   ],
+   "name": "Qimah Reservoir",
+   "th": "อ่างเก็บน้ำคิมาห์",
+   "lvl": "55",
+   "steps": [
+    [
+     "o",
+     "เก็บขวด Sacred Water ใส่บ่อศักดิ์สิทธิ์ 2 บ่อ ได้ Currency"
+    ],
+    [
+     "m",
+     "ฆ่า Azmadi, the Faridun Prince แล้วกด Grand Barya คุย Jado/Asala จบ Interlude 2"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_town"
+   ],
+   "name": "The Glade",
+   "th": "ทุ่งโล่ง (Mount Kriar)",
+   "lvl": "55",
+   "steps": [
+    [
+     "m",
+     "ไป Ashen Forest"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_1"
+   ],
+   "name": "Ashen Forest",
+   "th": "ป่าเถ้าถ่าน",
+   "lvl": "55-56",
+   "steps": [
+    [
+     "o",
+     "Ancient Monument ได้เจมสกิล"
+    ],
+    [
+     "m",
+     "ไป Kriar Village (ตามวิญญาณดวงไฟ 2 ดวง)"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_2"
+   ],
+   "name": "Kriar Village",
+   "th": "หมู่บ้านคริอาร์",
+   "lvl": "56",
+   "steps": [
+    [
+     "p",
+     "ฆ่า Lythara, the Wayward Spear ได้ Spirit +40 ถาวร + Spirit Gem"
+    ],
+    [
+     "m",
+     "ไป Glacial Tarn"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_3"
+   ],
+   "name": "Glacial Tarn",
+   "th": "ทะเลสาบน้ำแข็ง",
+   "lvl": "56-57",
+   "steps": [
+    [
+     "m",
+     "เข้า Howling Caves ฆ่าเยติ"
+    ],
+    [
+     "m",
+     "กลับมาฆ่า Rakkar, the Frozen Talon (ตะวันตกเฉียงเหนือ) เปิดทางไป Kriar Peaks"
+    ]
+   ],
+   "dirs": [
+    [
+     "NW",
+     "Rakkar (ทางไป Kriar Peaks)"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_4"
+   ],
+   "name": "Howling Caves",
+   "th": "ถ้ำเสียงหอน",
+   "lvl": "57",
+   "steps": [
+    [
+     "m",
+     "ฆ่า The Abominable Yeti เก็บ Icy Tusks"
+    ],
+    [
+     "p",
+     "เอา Icy Tusks ไปให้ Hilda ได้หนังสือ +2 Skill Points ถาวร"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_5"
+   ],
+   "name": "Kriar Peaks",
+   "th": "ยอดเขาคริอาร์",
+   "lvl": "57",
+   "steps": [
+    [
+     "o",
+     "หา Elder Maddox (ประมาณทิศ 10-11 นาฬิกา ตามนกฮูกวิญญาณสีฟ้า) ได้ไอเทมยูนีคฟรี"
+    ],
+    [
+     "m",
+     "ไป Etched Ravine"
+    ]
+   ],
+   "dirs": [
+    [
+     "WNW",
+     "Elder Maddox (ยูนีคฟรี)"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_6"
+   ],
+   "name": "Etched Ravine",
+   "th": "หุบเหวสลัก",
+   "lvl": "57-58",
+   "steps": [
+    [
+     "m",
+     "สุดทาง: ฆ่า Stormgore, the Guardian เปิดทาง The Cuachic Vault"
+    ]
+   ]
+  },
+  {
+   "act": "Interlude 3",
+   "zone": [
+    "p3_7"
+   ],
+   "name": "The Cuachic Vault",
+   "th": "ห้องนิรภัยคัวชิก",
+   "lvl": "58",
+   "steps": [
+    [
+     "o",
+     "ใช้ Small Soul Core เปิดห้องลับที่แท่นหิน ได้ Currency"
+    ],
+    [
+     "m",
+     "ฆ่าบอสคู่ Zolin & Zelina จบ Interlude 3"
+    ]
+   ]
+  },
+  {
+   "act": "จบแคมเปญ",
+   "zone": [
+    "g4_town"
+   ],
+   "name": "Kingsmarch",
+   "th": "ปิดแคมเปญ",
+   "lvl": "58-60",
+   "steps": [
+    [
+     "p",
+     "ทำ Interlude ครบ 3 อัน คุย The Hooded One ได้ +2 Skill Points ถาวร (เช็ก Ascendancy ให้แน่ใจก่อน)"
+    ],
+    [
+     "m",
+     "ไป Oriath คุย Farrow, The Hooded One, Doryani แล้วเริ่มเล่นแผนที่ (Endgame)"
+    ],
+    [
+     "t",
+     "เช็กแท็บ 'รางวัลถาวร' ว่าเก็บครบหรือยัง"
+    ]
+   ]
+  }
+ ]
+}
